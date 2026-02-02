@@ -1,0 +1,289 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  color: #fff;
+}
+
+.wrapper {
+  background: url("./image/photo_2026-01-30_18-41-45.jpg") center/cover
+    no-repeat;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+}
+
+#header {
+  padding: 30px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 100px 0 60px;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.play {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #000;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.explore {
+  padding: 12px 25px;
+  background: #00c9d2;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 23px;
+  .in-line {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 10px;
+  }
+  .line-in {
+    position: absolute;
+    width: 2px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.3);
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 20%;
+      background: aqua;
+    }
+    h3 {
+        position: absolute;
+        right: 0;
+        top: 200px;
+    }
+  }
+}
+
+.footer {
+  padding: 40px 0;
+}
+
+.socials {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.stats {
+  display: flex;
+  justify-content: flex-end;
+  gap: 60px;
+  margin-top: 30px;
+}
+
+.stat h2 {
+  font-size: 28px;
+}
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomBg {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* BACKGROUND ZOOM */
+.wrapper {
+  animation: zoomBg 2.5s ease forwards;
+}
+
+/* HEADER */
+.header {
+  animation: fadeUp 1s ease forwards;
+}
+
+/* HERO TEXT */
+.hero-content h1 {
+  opacity: 0;
+  animation: fadeLeft 1.2s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* BUTTONS */
+.hero-buttons,
+.explore {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.8s;
+}
+
+/* INFO JAPAN */
+.hero-info {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.3s;
+}
+
+/* FOOTER */
+.footer {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.6s;
+}
+.nav a {
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #00c9d2;
+  transition: 0.4s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.play:hover {
+  transform: scale(1.15);
+}
+
+.explore:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .stats {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav a {
+    margin-left: 15px;
+    font-size: 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-info {
+    flex-direction: column;
+  }
+
+  .line {
+    height: 60px;
+    width: 2px;
+    margin-bottom: 15px;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  .socials {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
